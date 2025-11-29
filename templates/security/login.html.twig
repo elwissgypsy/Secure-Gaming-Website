@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block body %}
+    <section class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="text-center mb-4" style="color:rgb(190, 212, 233);">Sign In</h1>
+
+                        {% if error %}
+                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                        {% endif %}
+
+                        {% if app.user %}
+                            <div class="mb-3">
+                                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Logout</a>
+                            </div>
+                        {% endif %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="inputEmail" class="form-label" style="color: #1abc9c;">Email</label>
+                                <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="inputPassword" class="form-label" style="color: #1abc9c;">Password</label>
+                                <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+                            </div>
+
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                            <!-- Magic Sign In Button -->
+                            <button class="btn btn-lg magic-btn mt-3 w-100" type="submit">
+                                Sign in
+                            </button>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <!-- Magic Register Button -->
+                                <a href="{{ path('app_register') }}" class="btn btn-lg magic-btn-outline w-48">Register</a>
+                                
+                                <!-- Magic Reset Button -->
+                                <a href="{{ path('forgot_password') }}" class="btn btn-lg magic-btn-outline w-48">Reset</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Magic Button Styles with UK-Inspired Dark Bright Colors */
+        .magic-btn {
+            background: linear-gradient(45deg, #8e44ad, #2980b9); /* Purple to Teal */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .magic-btn:hover {
+            background: linear-gradient(45deg, #9b59b6, #16a085); /* Lighter Purple to Darker Teal */
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .magic-btn-outline {
+            background: transparent;
+            border: 2px solid #8e44ad;
+            color: #8e44ad;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .magic-btn-outline:hover {
+            background: #8e44ad;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Additional Styling */
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            color: #2c3e50;
+        }
+    </style>
+{% endblock %}

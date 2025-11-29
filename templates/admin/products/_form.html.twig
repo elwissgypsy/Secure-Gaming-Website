@@ -1,0 +1,32 @@
+{{ form_start(productform) }}
+    {{ form_row(productform.name) }}
+    {{ form_row(productform.description) }}
+    {{ form_row(productform.categories) }}
+    {{ form_row(productform.price) }}
+    {{ form_row(productform.stock) }}
+    
+
+
+
+
+    {#on affiche si on est en edition#}
+
+    {% if app.request.attributes.get('_route') == 'admin_products_edit' %}
+        <h3>Images</h3>
+        {% for image in product.images %}
+            <div>
+                
+                <img src="{{ asset('assets/uploads/products/mini/300x300-' ~ image.name) }}" alt="{{ product.name }}">
+                <a href ="{{ path ('admin_products_delete_image',{id: image.id})}}" data-delete data-token="{{ csrf_token('delete' ~ image.id) }}" >Delete</a>
+            </div>
+        {% endfor %}
+
+
+    {% endif %}
+
+    {{ form_row(productform.images) }}
+
+
+
+    <button type="submit" class="btn btn-primary">{{button_label|default('add') }}</button>
+{{ form_end(productform) }}

@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+    {% block content %}
+        {# Search Form with Modern Styling and Button Adjustment #}
+        <div class="search-container mb-5 text-center">
+            {{ form_start(form, {'method': 'GET'}) }}
+                <div class="input-group shadow-lg rounded-pill border-0">
+                    {{ form_widget(form.search, {
+                        'attr': {
+                            'class': 'form-control search-input',
+                            'placeholder': 'Search products...',
+                            'aria-label': 'Product search'
+                        }
+                    }) }}
+                    <button type="submit" class="btn btn-gradient rounded-pill px-4 ms-3">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    
+        {# Search Results Section #}
+        {% if noProductsFound %}
+            <div class="alert alert-warning text-center shadow-lg rounded-pill mb-4 wow fadeIn" data-wow-duration="1.5s" aria-live="polite">
+                <strong>Oops! 😱</strong> No products found for your search.
+            </div>
+        {% elseif products is not empty %}
+            <div class="row">
+                {% for product in products %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card custom-card shadow-lg border-0 rounded-lg hover-scale">
+                            <div class="card-body p-4">
+                                <h5 class="card-title text-center text-dark font-weight-bold">{{ product.name }} 🛍️</h5>
+                                <p class="card-text text-muted text-center">{{ product.description|slice(0, 100) }}...</p>
+                                <a href="{{ path('products_details', {'slug': product.slug}) }}" class="btn btn-gradient rounded-pill w-100">
+                                    View Details 👀
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endblock %}
+    
+    {# Add Style and Scripts #}
+    {% block stylesheets %}
+        {{ parent() }}
+        <style>
+            .search-input {
+                border-radius: 50px;
+                font-size: 1.1rem;
+                padding: 0.8rem;
+                font-family: 'Arial', sans-serif;
+            }
+    
+            .btn-gradient {
+                background: linear-gradient(45deg, rgb(155, 150, 220), #FFB6A0);
+                color: white;
+                border-radius: 50px;
+                transition: all 0.3s ease-in-out;
+                display: flex;
+                align-items: center;
+                padding: 0.8rem 1.2rem;
+            }
+    
+            .btn-gradient:hover {
+                background: linear-gradient(45deg, #FFB6A0, rgb(61, 75, 200));
+                box-shadow: 0 4px 15px rgba(255, 182, 160, 0.5);
+                transform: scale(1.05);
+            }
+    
+            .custom-card {
+                background-color: #ffffff;
+                border-radius: 15px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+    
+            .custom-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            }
+    
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+    
+            .alert {
+                font-size: 1.1rem;
+                padding: 1rem 2rem;
+                border-radius: 50px;
+                font-family: 'Arial', sans-serif;
+            }
+    
+            .ms-3 {
+                margin-left: 1rem; /* Moves the search button to the right */
+            }
+    
+            .card-title {
+                font-size: 1.2rem;
+            }
+    
+            .input-group {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+    
+            .input-group button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        </style>
+    {% endblock %}
+    
+    {% block javascripts %}
+        {{ parent() }}
+        <script src="https://cdn.jsdelivr.net/npm/wowjs@1.1.2/dist/wow.min.js" async></script>
+        <script>
+            new WOW().init();
+        </script>
+    {% endblock %}
+    

@@ -1,0 +1,78 @@
+<style>
+    .pagination {
+        margin-top: 30px;
+    }
+
+    .pagination .page-item .page-link {
+        color: #222 !important;
+        background: linear-gradient(145deg, #d1d1d1, #f2f2f2) !important;
+        border-radius: 8px;
+        margin: 0 5px;
+        transition: all 0.3s ease;
+        border: 1px solid #bbb;
+        font-weight: 600;
+        padding: 10px 14px;
+        text-shadow: 0px 1px 2px rgba(255, 255, 255, 0.6);
+        box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.3), inset -2px -2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .pagination .page-item.active .page-link {
+        background: linear-gradient(145deg, #b0b0b0, #d4d4d4) !important;
+        color: #222 !important;
+        border-color: #999;
+        box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2), inset 2px 2px 4px rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+    }
+
+    .pagination .page-item .page-link:hover {
+        background: linear-gradient(145deg, #c9c9c9, #ebebeb) !important;
+        color: #000 !important;
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .pagination .page-item.disabled .page-link {
+        background: linear-gradient(145deg, #e0e0e0, #f5f5f5) !important;
+        color: #aaa !important;
+        border-color: #ccc;
+        cursor: not-allowed;
+        pointer-events: none;
+        opacity: 0.6;
+    }
+</style>
+
+{% if pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if currentPage > 1 %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('categories_list', {slug: slug, page: currentPage - 1}) }}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link" aria-label="Previous">&laquo;</span>
+                </li>
+            {% endif %}
+
+            {% for i in 1..pages %}
+                <li class="page-item {% if i == currentPage %}active{% endif %}">
+                    <a class="page-link" href="{{ path('categories_list', {slug: slug, page: i}) }}">{{ i }}</a>
+                </li>
+            {% endfor %}
+
+            {% if currentPage < pages %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ path('categories_list', {slug: slug, page: currentPage + 1}) }}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link" aria-label="Next">&raquo;</span>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}

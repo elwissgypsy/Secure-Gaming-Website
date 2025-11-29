@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Products Administration{% endblock %}
+
+{% block body %}
+    <main class="container my-5">
+        <section class="row">
+            <div class="col-12">
+                <!-- Card for the Form -->
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4" style="background: linear-gradient(135deg, #2c3e50, #8e44ad); color: white;"> <!-- Metallic Dark Blue to Purple Gradient -->
+                        <!-- Heading Inside the Form -->
+                        <h1 class="text-center mb-4" style="color: #ecf0f1; font-size: 2.5rem;">Add Product</h1> <!-- Light Grayish Color for the Title -->
+
+                        <!-- Include the Form -->
+                        {% include "admin/products/_form.html.twig" %}
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <style>
+        /* Custom Styling for Card */
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-body {
+            padding: 2rem;
+            background: linear-gradient(135deg, #2c3e50, #8e44ad); /* Metallic Dark Blue to Purple Gradient */
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Heading Inside the Form */
+        h1 {
+            font-size: 2.5rem; /* Larger heading size */
+            color: #ecf0f1; /* Light Grayish Color for the Title */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4); /* Adds a shadow effect to the title */
+        }
+
+        /* Button Styling */
+        .btn-primary {
+            background: linear-gradient(45deg,rgb(170, 188, 216),rgb(48, 55, 92)); /* Metallic Teal to Greenish */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg,rgb(44, 46, 75),rgb(150, 183, 176)); /* Lighter Metallic Teal */
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Additional Styling for Form Input Fields */
+        .form-control {
+            border-radius: 8px;
+            box-shadow: none;
+            border: 1px solid #7f8c8d; /* Subtle Gray Border */
+            background: linear-gradient(135deg, #bdc3c7, #95a5a6); /* Metallic Silver Gradient */
+            color: #2c3e50; /* Dark Grayish Text Color */
+        }
+
+        .form-control:focus {
+            border-color: #8e44ad; /* Purple border when focused */
+            box-shadow: 0 0 8px rgba(142, 68, 173, 0.5);
+        }
+
+        .form-label {
+            color: #ecf0f1; /* Light Grayish Label Color */
+        }
+    </style>
+{% endblock %}

@@ -1,0 +1,241 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block body %}
+    <style>
+        /* Main Profile Wrapper */
+        .profile-wrapper {
+            margin: 3em auto;
+            max-width: 950px;
+            width: 90%;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg,rgb(60, 121, 115),rgb(95, 6, 125));
+            padding: 3em;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            color: #f4f4f4;
+            border: 1px solid rgba(255, 255, 255, 0.93);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Profile Header */
+        .profile-wrapper h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 1.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.4;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Profile Details Section */
+        .profile-details {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 2.5em;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2.5em;
+        }
+
+        /* Profile Subheader */
+        .profile-details h3 {
+            color:rgb(252, 234, 162);
+            font-size: 2em;
+            margin-bottom: 1.8em;
+            text-align: center;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Profile Info List */
+        .profile-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .profile-details ul li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            color: #ddd;
+        }
+
+        .profile-details ul li strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .profile-details ul li span {
+            color:rgb(184, 182, 182);
+        }
+
+        /* Action Button Style */
+        .button {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color:rgb(0, 0, 0);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-top: 2.5em;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(167, 24, 81, 0.1);
+        }
+
+        .button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 100%;
+            background:rgb(169, 119, 119);
+            transition: all 0.4s ease;
+            transform: translateX(-100%);
+        }
+
+        .button:hover {
+            background-color: #8e44ad;
+            transform: scale(1.05);
+        }
+
+        .button:hover::after {
+            transform: translateX(0);
+        }
+
+        /* Edit Profile Button */
+        .edit-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color:rgb(42, 46, 80); /* Keep the color same */
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-top: 1.5em;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 100%;
+            transition: all 0.4s ease;
+            transform: translateX(-100%);
+        }
+
+        .edit-button:hover {
+            transform: scale(1.05); /* Keep scaling effect */
+            background-color:rgb(68, 68, 104); /* Keep the color same */
+        }
+
+        .edit-button:hover::after {
+            transform: translateX(0);
+        }
+
+        .edit-button:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Change Password Button */
+        .change-password-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: #f39c12;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1.2em;
+            margin-top: 1.5em;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .change-password-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 100%;
+            background: #ffffff;
+            transition: all 0.4s ease;
+            transform: translateX(-100%);
+        }
+
+        .change-password-button:hover {
+            background-color: #e67e22;
+            transform: scale(1.05);
+        }
+
+        .change-password-button:hover::after {
+            transform: translateX(0);
+        }
+
+        /* Fade-In Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design for Small Screens */
+        @media (max-width: 768px) {
+            .profile-wrapper {
+                padding: 2em;
+            }
+            .profile-details {
+                padding: 2em;
+            }
+        }
+    </style>
+
+    <div class="profile-wrapper">
+        <h1>Welcome to your profile, {{ user.firstname }} {{ user.lastname }}!</h1>
+
+        <div class="profile-details">
+            <h3>Your Details:</h3>
+            <ul>
+                <li><strong>Email:</strong> <span>{{ user.email }}</span></li>
+                <li><strong>Full Name:</strong> <span>{{ user.firstname }} {{ user.lastname }}</span></li>
+                <li><strong>Address:</strong> <span>{{ user.address }}</span></li>
+                <li><strong>City:</strong> <span>{{ user.city }}</span></li>
+                <li><strong>Zipcode:</strong> <span>{{ user.zipcode }}</span></li>
+            </ul>
+        </div>
+
+        <a href="{{ path('profile_edit') }}" class="edit-button">Edit Profile</a>
+        
+    </div>
+{% endblock %}

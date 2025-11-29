@@ -1,0 +1,132 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <section class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="text-center mb-4">Create an Account</h1>
+
+                        {{ form_start(registrationForm) }}
+                        
+                        <fieldset class="mb-4">
+                            <legend class="fw-bold" style="color:rgb(36, 195, 137);">Personal Information</legend>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    {{ form_row(registrationForm.lastname) }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form_row(registrationForm.firstname) }}
+                                </div>
+                            </div>
+                            {{ form_row(registrationForm.email) }}
+                        </fieldset>
+
+                        <fieldset class="mb-4">
+                            <legend class="fw-bold" style="color:rgb(22, 175, 158);">Address Information</legend>
+                            {{ form_row(registrationForm.address) }}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    {{ form_row(registrationForm.zipcode) }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ form_row(registrationForm.city) }}
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="mb-4">
+                            {{ form_row(registrationForm.plainPassword, {
+                                label: 'Password'
+                            }) }}
+                            {{ form_row(registrationForm.RGPDConsent) }}
+                        </fieldset>
+            
+                        <div class="d-flex justify-content-between">
+                            <!-- Register Button with Purple/Red Gradient -->
+                            <button type="submit" class="btn btn-register btn-lg">Register</button>
+
+                            <!-- Login Button -->
+                            <a href="{{ path('app_login') }}" class="btn btn-outline-secondary btn-lg">Already have an account? Login</a>
+                        </div>
+                        {{ form_end(registrationForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block styles %}
+    <style>
+        /* Custom Register Button with Purple/Red Gradient */
+        .btn-register {
+            background: linear-gradient(45deg, rgb(128, 0, 128), rgb(255, 0, 0)); /* Purple to Red */
+            border: none;
+            color: white;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(45deg, rgb(160, 32, 240), rgb(255, 69, 0)); /* Darker Purple to Bright Red */
+            transform: scale(1.05);
+        }
+
+        /* Login Button */
+        .btn-outline-secondary {
+            border: 2px solid rgb(192, 53, 136);
+            color: rgb(222, 14, 184);
+            transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-outline-secondary:hover {
+            color: #fff;
+            background: rgb(209, 45, 179);
+            border-color: rgb(184, 34, 214);
+            transform: scale(1.05);
+        }
+
+        /* Additional Styling */
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            color: rgb(230, 49, 49);
+        }
+
+        /* Clear background for input fields */
+        input, select, textarea {
+            background-color: #ffffff !important; /* White background */
+            color: #000 !important; /* Black text for contrast */
+            border: 1px solid #ccc; /* Border color to make it more distinct */
+            border-radius: 5px;
+            padding: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Focus effect */
+        input:focus, select:focus, textarea:focus {
+            background-color: #ffffff !important; /* White when focused */
+            border: 1px solid #007bff; /* Highlight the border on focus */
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25); /* Optional subtle focus shadow */
+            outline: none;
+        }
+
+        /* Ensuring proper padding and font size for input fields */
+        input, select, textarea {
+            font-size: 1rem;
+            padding: 0.75rem;
+        }
+    </style>
+{% endblock %}

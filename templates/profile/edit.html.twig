@@ -1,0 +1,197 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block body %}
+    <style>
+        /* Main Profile Wrapper */
+        .profile-wrapper {
+            margin: 3em auto;
+            max-width: 950px;
+            width: 90%;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, rgb(32, 72, 76), rgb(127, 77, 144));
+            padding: 3em;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            color: #f4f4f4;
+            border: 1px solid rgba(255, 255, 255, 0.93);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Profile Header */
+        .profile-wrapper h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 1.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.4;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Form Wrapper */
+        .form-wrapper {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 2.5em;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2.5em;
+        }
+
+        /* Form Subheader */
+        .form-wrapper h3 {
+            color: rgb(252, 234, 162);
+            font-size: 2em;
+            margin-bottom: 1.8em;
+            text-align: center;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.8em;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #fff;
+            font-size: 1.1em;
+            margin-bottom: 0.5em;
+            display: block;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            background-color: rgba(186, 186, 186, 0.96);
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: rgb(131, 242, 254);
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 0 10px rgba(131, 242, 254, 0.5);
+        }
+
+        /* Button Styles */
+        .form-group button {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: rgb(129, 133, 184);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        .form-group button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            transition: all 0.4s ease;
+            transform: translateX(-100%);
+        }
+
+        .form-group button:hover {
+            background-color: rgb(101, 101, 163);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group button:hover::after {
+            transform: translateX(0);
+        }
+
+        /* Fade-In Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design for Small Screens */
+        @media (max-width: 768px) {
+            .profile-wrapper {
+                padding: 2em;
+            }
+            .form-wrapper {
+                padding: 2em;
+            }
+            .profile-wrapper h1 {
+                font-size: 2.5em;
+            }
+            .form-wrapper h3 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+
+    <div class="profile-wrapper">
+        <h1>Edit Your Profile</h1>
+
+        <div class="form-wrapper">
+            <h3>Update your information below:</h3>
+            
+            {{ form_start(form) }}
+                <div class="form-group">
+                    {{ form_label(form.email) }}
+                    {{ form_widget(form.email, { 'attr': {'class': 'form-control'} }) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.firstname) }}
+                    {{ form_widget(form.firstname, { 'attr': {'class': 'form-control'} }) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.lastname) }}
+                    {{ form_widget(form.lastname, { 'attr': {'class': 'form-control'} }) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.address) }}
+                    {{ form_widget(form.address, { 'attr': {'class': 'form-control'} }) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.city) }}
+                    {{ form_widget(form.city, { 'attr': {'class': 'form-control'} }) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.zipcode) }}
+                    {{ form_widget(form.zipcode, { 'attr': {'class': 'form-control'} }) }}
+                </div>
+
+                {# Manually render the button #}
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">{{ button_label|default('Save Changes') }}</button>
+                </div>
+
+            {{ form_end(form, {'render_rest': false}) }}
+        </div>
+    </div>
+{% endblock %}

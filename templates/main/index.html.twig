@@ -1,0 +1,171 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212; /* Dark background */
+            color: #e0e0e0; /* Light text */
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            margin-top: 60px;
+        }
+
+        .display-3 {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #00bcd4; /* Vibrant cyan */
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(0, 188, 212, 0.7);
+        }
+
+        .lead {
+            font-size: 1.25rem;
+            color: #b0bec5; /* Soft gray-blue */
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #ff9800; /* Warm orange */
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 152, 0, 0.7);
+        }
+
+        .card {
+            background-color: #1e1e1e; /* Slightly lighter dark */
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-body {
+            color: #e0e0e0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff9800;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.6);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #6200ea, #00bcd4); /* Purple to Cyan */
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            padding: 14px 32px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            align-self: center; /* Center the button horizontally */
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #00bcd4, #6200ea);
+            transform: scale(1.05);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .col-12, .col-4 {
+            padding: 0 15px;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .col-4 {
+                margin-bottom: 20px;
+                width: 100%;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<main class="container">
+    <section class="row">
+        <div class="col-12">
+            <h1 class="display-3">Elevate Your Gaming Experience</h1>
+            <p class="lead">Discover the latest in premium gaming consoles, exclusive accessories, and a curated selection of games to enhance your gameplay. Whether you’re looking for high-performance gear or new immersive titles, we’ve got you covered.</p>
+        </div>
+
+        {% for category in categories %}
+            {% if category.parent is null %}
+                <div class="col-12">
+                    <h2>{{ category.name }}</h2>
+                </div>
+            {% else %}
+                <div class="col-4">
+                    <div class="card h-100">
+                        {# Check if category is "Sports & Racing" and display the respective image #}
+                        {% if category.name == 'Sports & Racing' %}
+                            <img src="{{ asset('assets/uploads/spportpic.png') }}" class="card-img-top" alt="Sports & Racing">
+                        {% elseif category.name == "Sci-Fi & Fantasy" %}
+                            {# Optional: Add a default image for other categories #}
+                            <img src="{{ asset('assets/uploads/fan.png') }}" class="card-img-top" alt="Sci-Fi & Fantasy">
+                        {% elseif category.parent.name == "PAID GAMES" %}
+                            {% if category.name == 'Adventure & Action' %}
+                                <img src="{{ asset('assets/uploads/adv.png') }}" class="card-img-top" alt="Adventure & Action">
+                            {% endif %}
+                        {% elseif category.parent.name == "FREE GAMES" %}
+                            {% if category.name == 'Action & Adventure' %}
+                                <img src="{{ asset('assets/uploads/act.png') }}" class="card-img-top" alt="Action & Adventure">
+                            {% endif %}
+                        {% endif %}
+                        {%if category.name == "Shooter Games" %}
+                            {# Optional: Add a default image for other categories #}
+                            <img src="{{ asset('assets/uploads/shooter.png') }}" class="card-img-top" alt="Shooter Games">
+                        {% endif %}
+                        {% if category.name == "Battle Royale & PvP" %}
+                            {# Optional: Add a default image for other categories #}
+                            <img src="{{ asset('assets/uploads/pvp.png') }}" class="card-img-top" alt="Battle Royale & PvP">
+                        {% endif %}
+                        <div class="card-body">
+                            <h3 class="card-title">{{ category.name }}</h3>
+                            <a href="{{ path('categories_list', { slug: category.slug }) }}" class="btn btn-primary">Browse Products</a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}

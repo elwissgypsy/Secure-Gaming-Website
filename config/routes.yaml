@@ -3,3 +3,18 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+
+# config/routes.yaml
+products_details:
+    path: /products/{slug}
+    controller: App\Controller\ProductsController::details
+    methods: [GET]
+
+
+# config/routes.yaml
+
+products_index:
+    path: /products
+    controller: App\Controller\ProductsController::index
+    methods: [GET]
+

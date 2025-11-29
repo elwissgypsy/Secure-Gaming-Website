@@ -1,0 +1,129 @@
+<aside class="col-12 col-md-3 bg-gradient-darkblue-purple text-light p-4 rounded-3 shadow-lg">
+    <!-- Categories Section -->
+    <article class="card mb-4 border-0 bg-transparent shadow-sm hover-shadow">
+        <div class="card-header bg-transparent font-weight-bold border-0">
+            <i class="fas fa-list-ul"></i> <span class="text-aluminum">Categories</span>
+        </div>
+        <div class="card-body p-0">
+            <p><a href="{{ path('admin_categories_index') }}" class="text-light d-block py-2 px-4 border-bottom hover-link">Categories List</a></p>
+            <p><a href="{{ path('admin_categories_add') }}" class="text-light d-block py-2 px-4 border-bottom hover-link">Add Category</a></p>
+        </div>
+    </article>
+
+    <!-- Products Section -->
+    <article class="card mb-4 border-0 bg-transparent shadow-sm hover-shadow">
+        <div class="card-header bg-transparent font-weight-bold border-0">
+            <i class="fas fa-cogs"></i> <span class="text-aluminum">Products</span>
+        </div>
+        <div class="card-body p-0">
+            <p><a href="{{ path('admin_products_index') }}" class="text-light d-block py-2 px-4 border-bottom hover-link">Products List</a></p>
+            <p><a href="{{ path('admin_products_addProduct') }}" class="text-light d-block py-2 px-4 border-bottom hover-link">Add Product</a></p>
+        </div>
+    </article>
+
+    <!-- Users Section -->
+    <article class="card mb-4 border-0 bg-transparent shadow-sm hover-shadow">
+        <div class="card-header bg-transparent font-weight-bold border-0">
+            <i class="fas fa-users"></i> <span class="text-aluminum">Users</span>
+        </div>
+        <div class="card-body p-0">
+            <p><a href="{{ path('admin_users_index') }}" class="text-light d-block py-2 px-4 border-bottom hover-link">Users List</a></p>
+        </div>
+    </article>
+</aside>
+
+<style>
+    /* Main Sidebar Background */
+    aside {
+        background: linear-gradient(135deg, rgb(41, 132, 216), rgb(71, 11, 28)); /* Dark Blue to Purple gradient */
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Card Style */
+    .card-header {
+        font-size: 1.2rem;
+        padding: 16px;
+        background-color: transparent;
+        border-radius: 8px;
+        color: #fff;
+        transition: color 0.3s ease, background 0.3s ease;
+    }
+
+    /* Aluminum-Like Text Style */
+    .text-aluminum {
+        font-weight: bold;
+        background: linear-gradient(90deg, #d8d8d8, #e6e6fa, #d8d8d8); /* White Aluminum to Soft Purple */
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8); /* Subtle glow effect */
+    }
+
+    /* Links and hover effects */
+    .card-body a {
+        display: block;
+        font-size: 1rem;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: #bbb;
+        border-bottom: 1px solid #444;
+        transition: all 0.3s ease-in-out;
+        border-radius: 5px;
+    }
+
+    /* Hover effect for links */
+    .hover-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        transform: translateX(5px);
+        border-bottom: 2px solid #e6e6fa; /* Aluminum Purple border on hover */
+    }
+
+    /* Hover effect for card */
+    .hover-shadow:hover {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+        background-color: rgba(0, 0, 0, 0.3);
+    }
+
+    /* Icons */
+    .card-header i {
+        margin-right: 8px;
+    }
+
+    /* Aluminum like accents for border */
+    .border-bottom {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* Glowing effect for header text */
+    .card-header {
+        position: relative;
+        color: #e0e0e0;
+    }
+
+    .card-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        z-index: -1;
+        box-shadow: 0 0 15px 2px rgba(255, 255, 255, 0.25);
+        opacity: 0;
+        transition: all 0.3s ease;
+    }
+
+    .card-header:hover::before {
+        opacity: 1;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        aside {
+            margin-top: 20px;
+        }
+    }
+</style>

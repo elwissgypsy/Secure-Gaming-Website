@@ -1,0 +1,164 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Users List{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="row">
+            {% include "_partials/_adminnav.html.twig" %}
+            <main class="col-md-9 border border-light p-4 shadow-sm rounded" style="background: linear-gradient(135deg, #b8c0c8, #8f999c);"> <!-- Aluminum Metallic Gradient -->
+                <h1 class="mb-4 text-dark">Users List</h1>
+                <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                    <table class="table table-hover table-striped">
+                        <thead class="bg-gradient-dark text-white">
+                            <tr>
+                                <th>ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Roles</th>
+                                <th>Verified</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                                <tr id="user-{{ user.id }}">
+                                    <td>{{ user.id }}</td>
+                                    <td>{{ user.firstname }}</td>
+                                    <td>{{ user.lastname }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>
+                                        {% for role in user.roles %}
+                                            {% if role == "ROLE_ADMIN" %}
+                                                {% set name = "Administrator" %}
+                                                {% set color = "danger" %}
+                                            {% elseif role == "ROLE_PRODUCT_ADMIN" %}
+                                                {% set name = "Product Admin" %}
+                                                {% set color = "warning" %}
+                                            {% else %}
+                                                {% set name = "Member" %}
+                                                {% set color = "success" %}
+                                            {% endif %}
+                                            <span class="badge bg-{{ color }}">{{ name }}</span>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch" id="switch{{ user.id }}" {{ user.isVerified ? "checked" : "" }} disabled>
+                                            <label class="form-check-label" for="switch{{ user.id }}"></label>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                            <a href="{{ path('admin_users_edit', {'id': user.id}) }}" class="btn btn-metallic-primary btn-sm">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                            <button class="btn btn-metallic-danger btn-sm delete-user" data-id="{{ user.id }}" data-token="{{ csrf_token('delete' ~ user.id) }}">
+                                                <i class="fas fa-trash-alt"></i> Delete
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <style>
+        /* Aluminum Metallic Gradient Background */
+        .bg-gradient-dark {
+            background: linear-gradient(135deg, rgb(79, 56, 93), rgb(8, 9, 48)); /* Aluminum Metallic Look */
+        }
+
+        /* Custom Button Styles */
+        .btn-metallic-primary {
+            background: linear-gradient(45deg, rgb(125, 98, 128), rgb(108, 109, 173)); /* Light Aluminum Metallic Gradient */
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-metallic-primary:hover {
+            background: linear-gradient(45deg, rgb(73, 77, 122), rgb(219, 179, 231)); /* Reversed Gradient for Hover */
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-metallic-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b); /* Metallic Red to Dark Red */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-metallic-danger:hover {
+            background: linear-gradient(45deg, #c0392b, #e74c3c); /* Reversed Gradient for Hover */
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Ensuring footer stays at the bottom of the page */
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            min-height: 80vh; /* Ensure the content fills most of the page */
+        }
+
+        main {
+            padding-bottom: 60px; /* Avoid content being hidden behind footer */
+        }
+
+        .table-responsive {
+            max-height: 500px; /* Limiting table height */
+            overflow-y: auto; /* Ensuring scrolling */
+        }
+    </style>
+
+{% endblock %}
+
+{% block javascripts %}
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const deleteButtons = document.querySelectorAll('.delete-user');
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const userId = this.dataset.id;
+                    const token = this.dataset.token;
+
+                    if (confirm('Are you sure you want to delete this user?')) {
+                        fetch(`/admin/utilisateurs/delete/${userId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: `_token=${token}`
+                        })
+                        .then(response => {
+                            if (response.ok) {
+                                document.getElementById(`user-${userId}`).remove();
+                                alert('User deleted successfully');
+                            } else {
+                                alert('Failed to delete user');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}

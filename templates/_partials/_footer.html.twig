@@ -1,0 +1,109 @@
+<footer class="container-fluid bg-dark text-white py-5" style="background: linear-gradient(135deg, #0f3460, #53354a, #16213e, #1a1a2e); background-size: 300% 300%; animation: thunderBackground 5s ease infinite;">
+    <div class="container">
+        <div class="row">
+            <!-- About Us Section -->
+            <div class="col-md-4 mb-4">
+                <h5 class="text-uppercase mb-3 fw-bold">ℹ️ About Us</h5>
+                <p class="text-muted">
+                    We are a passionate gaming store offering the latest games, consoles, and accessories. Our goal is to elevate your gaming experience with top-tier products and services.
+                </p>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="col-md-4 mb-4">
+                <h5 class="text-uppercase mb-3 fw-bold">🔗 Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-decoration-none d-block mb-2 gray-link"><i class="bi bi-house-door"></i> Home</a></li>
+                    <li><a href="#" class="text-decoration-none d-block mb-2 gray-link"><i class="bi bi-cart"></i> Shop</a></li>
+                    <li><a href="#" class="text-decoration-none d-block mb-2 gray-link"><i class="bi bi-info-circle"></i> About Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Us Section -->
+            <div class="col-md-4 mb-4">
+                <h5 class="text-uppercase mb-3 fw-bold">📞 Contact Us</h5>
+                <p class="text-muted">
+                    <i class="bi bi-geo-alt-fill"></i> 123 Gaming St, Tunis, Tunisia<br>
+                    <i class="bi bi-telephone-fill"></i> +1 234 567 890<br>
+                    <i class="bi bi-envelope-fill"></i> support@epicplayer_gear.com
+                </p>
+                <div class="d-flex">
+                    <!-- Social Media Icons -->
+                    <a href="#" class="text-white me-3 social-icon" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white me-3 social-icon" aria-label="X (Twitter)" title="X"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white social-icon" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Line -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <p class="mb-0 text-muted">
+                    &copy; {{ "now"|date("Y") }} Gaming Store. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Add Custom Styles -->
+<style>
+    footer {
+        background-color: #343a40;
+        z-index: 100;
+    }
+
+    .text-muted {
+        color: #b0b0b0;
+    }
+
+    .social-icon {
+        font-size: 2rem;
+        transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+        color: #007bff;
+        transform: scale(1.1);
+    }
+
+    footer a {
+        transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+        color: #007bff;
+    }
+
+    .gray-link {
+        color: #b0b0b0 !important;
+    }
+
+    .fw-bold {
+        font-weight: bold;
+    }
+
+    @keyframes thunderBackground {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Adjust padding for professional spacing */
+    .container-fluid {
+        padding-bottom: 100px; /* Ensure footer stays clear of content */
+    }
+
+    /* Responsive Footer */
+    @media (max-width: 768px) {
+        .col-md-4 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+        }
+    }
+</style>

@@ -1,0 +1,217 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Details of {{ product.name }}{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        /* Container to center content and add left padding */
+        .product-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;  /* Align content to the top */
+            margin-top: 20px;
+            padding-left: 20px;
+            padding-bottom: 40px;  /* Added padding to bottom to create space between content and footer */
+        }
+
+        /* Carousel Styling */
+        .carousel-inner img {
+            width: auto;
+            height: 500px;
+            max-width: 100%;
+            object-fit: contain;
+            image-rendering: crisp-edges;
+            image-rendering: -webkit-optimize-contrast;
+            filter: contrast(1.1) saturate(1.2);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .carousel {
+            max-width: 750px;
+            margin: 0 auto;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* Fixing carousel arrows inside image */
+        .carousel-control-prev, .carousel-control-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            border: none;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .carousel-control-prev {
+            left: 10px;
+        }
+
+        .carousel-control-next {
+            right: 10px;
+        }
+
+        .carousel-indicators {
+            bottom: -30px;
+        }
+
+        /* Button Styling */
+        .btn-panier {
+            background-color: rgb(131, 54, 183);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: all 0.3s ease-in-out;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-panier:hover {
+            background-color: rgb(141, 63, 94);
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Footer separator */
+        .footer-separator {
+            margin-top: 60px;
+        }
+
+        /* Rating Styling */
+        .stars {
+            font-size: 1.3rem;
+            color: #FFD700;
+        }
+
+        .rating-container {
+            margin-top: 15px;
+        }
+
+        /* Product Description - Move it a little more to the left */
+        .product-description {
+            font-size: 1.3rem;
+            font-family: 'Arial', sans-serif;
+            font-weight: 500;
+            line-height: 1.8;
+            color: #fff;
+            margin-top: 20px;
+            padding: 20px 30px;
+            text-align: justify;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            margin-left: 20px;
+            width: calc(100% - 40px);
+        }
+
+        /* Product Info Section */
+        .product-info {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 30px; /* Added bottom margin to separate button from content */
+        }
+
+        .product-info p {
+            margin-bottom: 12px;
+        }
+
+        /* Title Styling - Subtle Glowing Effect */
+        h1 {
+            font-size: 3rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-align: left;
+            padding-left: 20px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 255, 255, 0.7), 0 0 15px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .product-container {
+                flex-direction: column; /* Stack content on smaller screens */
+                align-items: center; /* Center align */
+                padding-bottom: 20px;  /* Reduce padding bottom on smaller screens */
+            }
+
+            .col-6 {
+                width: 100%; /* Full width for each column */
+                margin-bottom: 20px; /* Add some space between columns */
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .product-description {
+                font-size: 1.2rem;
+            }
+
+            .btn-panier {
+                margin-top: 10px; /* Adjust button margin on small screens */
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <main class="controller">
+        <section class="row product-container">
+            <div class="col-12">
+                <h1>{{ product.name }}</h1>
+            </div>
+            <div class="col-6">
+                <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        {% for iteration in 1..product.images|length %}
+                            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="{{ iteration - 1 }}" {{ loop.first ? 'class="active" aria-current="true"' : '' }} aria-label="Slide {{ iteration }}"></button>
+                        {% endfor %}
+                    </div>
+                    <div class="carousel-inner">
+                        {% for image in product.images %}
+                            <div class="carousel-item {{ loop.first ? 'active' : '' }}">
+                                <img src="{{ asset('assets/uploads/products/mini/300x300-' ~ image.name) }}" class="d-block w-100" alt="{{ product.name }}">
+                            </div>
+                        {% else %}
+                            <p>No images available</p>
+                        {% endfor %}
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="product-description">
+                    <p>{{ product.description }}</p>
+                </div>
+
+                <div class="product-info">
+                    <p><strong>Rating:</strong> ⭐⭐⭐⭐☆</p> 
+                    <p><strong>Category:</strong> {{ product.categories.name }}</p>
+                    <p><strong>Price:</strong> {{ product.price / 100 }} $</p>
+                </div>
+
+                {% if product.stock > 0 %}
+                    <a href="{{ path('cart_add', {id: product.id}) }}" class="btn btn-panier">
+                        🛒 Add to Cart
+                    </a>
+                {% else %}
+                    <p class="text-danger">Out of stock</p>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+{% endblock %}

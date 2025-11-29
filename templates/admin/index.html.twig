@@ -1,0 +1,202 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Administration{% endblock %}
+
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, rgb(41, 132, 216), rgb(71, 11, 28));
+            color: white;
+        }
+
+        .card-custom {
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, background-color 0.3s;
+            font-size: 1rem; /* Reduced font size */
+        }
+
+        .card-custom:hover {
+            transform: scale(1.05);
+        }
+
+        .bg-custom-user {
+            background: linear-gradient(135deg, rgb(45, 85, 130), rgb(71, 11, 28)) !important;
+        }
+
+        .bg-custom-product {
+            background: linear-gradient(135deg, rgb(33, 153, 82), rgb(71, 11, 28)) !important;
+        }
+
+        .bg-custom-least {
+            background: linear-gradient(135deg, rgb(221, 88, 47), rgb(71, 11, 28)) !important;
+        }
+
+        .bg-custom-most {
+            background: linear-gradient(135deg, rgb(0, 123, 255), rgb(71, 11, 28)) !important;
+        }
+
+        .main-content {
+            background: rgba(184, 201, 232, 0.9);
+            border-radius: 1rem;
+            padding: 1.5rem; /* Reduced padding */
+            box-shadow: 0 4px 20px rgba(0, 123, 255, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem; /* Reduced card title font size */
+            font-weight: bold;
+        }
+
+        .card-text {
+            font-size: 1rem; /* Reduced text font size */
+        }
+
+        .nav-item a {
+            font-size: 1.1rem;
+            color: #007bff;
+        }
+
+        h1 {
+            color: black !important;
+            font-size: 1.8rem; /* Slightly smaller title */
+        }
+
+        .row {
+            margin-bottom: 1rem; /* Reduced margin */
+        }
+
+        .chart-container {
+            margin-top: 2rem;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-3">
+        <div class="row">
+            {% include "_partials/_adminnav.html.twig" %}
+            <main class="col-md-9 main-content">
+                <h1 class="mb-4">Administration Dashboard</h1>
+
+                <div class="row mb-3">
+                    <div class="col-lg-6 mb-3">
+                        <div class="card card-custom shadow-sm bg-custom-user text-white">
+                            <div class="card-header">
+                                <h4 class="card-title"><i class="fas fa-user"></i> User with Most Orders</h4>
+                            </div>
+                            <div class="card-body">
+                                {% if userWithMostOrders is not null %}
+                                    <p class="card-text">{{ userWithMostOrders.firstname }} {{ userWithMostOrders.lastname }}</p>
+                                {% else %}
+                                    <p class="card-text">No orders found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <div class="card card-custom shadow-sm bg-custom-product text-white">
+                            <div class="card-header">
+                                <h4 class="card-title"><i class="fas fa-box"></i> Product with Most Stocks</h4>
+                            </div>
+                            <div class="card-body">
+                                {% if productWithMostStocks is not null %}
+                                    <p class="card-text">{{ productWithMostStocks.name }}</p>
+                                {% else %}
+                                    <p class="card-text">No products found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-6 mb-3">
+                        <div class="card card-custom shadow-sm bg-custom-least text-white">
+                            <div class="card-header">
+                                <h4 class="card-title"><i class="fas fa-arrow-down"></i> Product with Least Stocks</h4>
+                            </div>
+                            <div class="card-body">
+                                {% if productWithLeastStocks is not null %}
+                                    <p class="card-text">{{ productWithLeastStocks.name }}</p>
+                                {% else %}
+                                    <p class="card-text">No products found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-3">
+                        <div class="card card-custom shadow-sm bg-custom-most text-white">
+                            <div class="card-header">
+                                <h4 class="card-title"><i class="fas fa-frown"></i> Least Ordered Product</h4>
+                            </div>
+                            <div class="card-body">
+                                {% if leastOrderedProduct is not null %}
+                                    <p class="card-text">{{ leastOrderedProduct.name }} ({{ leastOrderedProduct.total_quantity }} ordered)</p>
+                                {% else %}
+                                    <p class="card-text">No orders found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-lg-12">
+                        <div class="card card-custom shadow-sm bg-custom-most text-white">
+                            <div class="card-header">
+                                <h4 class="card-title"><i class="fas fa-trophy"></i> Most Ordered Product</h4>
+                            </div>
+                            <div class="card-body">
+                                {% if mostOrderedProduct is not null %}
+                                    <p class="card-text">{{ mostOrderedProduct.name }} ({{ mostOrderedProduct.total_quantity }} ordered)</p>
+                                {% else %}
+                                    <p class="card-text">No orders found.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container mt-4">
+                    <canvas id="stocksChart"></canvas>
+                </div>
+            </main>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const stockData = {
+            labels: ["Most Stocks", "Least Stocks"],
+            datasets: [{
+                label: 'Stock Levels',
+                backgroundColor: ['rgba(75, 192, 192, 0.2)', 'rgba(255, 159, 64, 0.2)'],
+                borderColor: ['rgba(75, 192, 192, 1)', 'rgba(255, 159, 64, 1)'],
+                borderWidth: 1
+            }]
+        };
+
+        const config = {
+            type: 'bar',
+            data: stockData,
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        };
+
+        const stockChart = new Chart(
+            document.getElementById('stocksChart'),
+            config
+        );
+    </script>
+{% endblock %}

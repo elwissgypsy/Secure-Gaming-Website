@@ -1,0 +1,130 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Product List{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="row">
+            {% include "_partials/_adminnav.html.twig" %}
+            <main class="col-md-9 border border-light p-4 shadow-sm rounded" style="background: linear-gradient(135deg, #b8c0c8, #8f999c);"> <!-- Aluminum Metallic Gradient -->
+                <h1 class="mb-4 text-dark">Product List</h1>
+                
+                {# Wrap the table in a scrollable div #}
+                <div style="max-height: 60vh; overflow-y: auto;">
+                    <table class="table table-hover table-striped">
+                        <thead class="bg-gradient-dark text-white">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for produit in products %}
+                                <tr>
+                                    <td>{{ produit.id }}</td>
+                                    <td>{{ produit.name }}</td>
+                                    <td>{{ produit.price / 100 }} €</td>
+                                    <td>{{ produit.stock }}</td>
+                                    <td>
+                                        {% if produit.categories is not empty %}
+                                            {{ produit.categories.name }}
+                                        {% else %}
+                                            None
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <!-- Add action buttons (e.g., Edit/Delete) -->
+                                        <a href="{{ path('admin_products_edit', {id: produit.id}) }}" class="btn btn-sm btn-metallic-primary">Edit</a>
+                                        <a href="{{ path('admin_products_del', {id: produit.id}) }}" class="btn btn-sm btn-metallic-danger">Delete</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <style>
+        /* Aluminum Metallic Gradient Background */
+        .bg-gradient-dark {
+            background: linear-gradient(135deg,rgb(119, 87, 138),rgb(17, 19, 78)); /* Aluminum Metallic Look */
+        }
+
+        /* Custom Button Styles */
+        .btn-metallic-primary {
+            background: linear-gradient(45deg,rgb(169, 136, 174),rgb(108, 109, 173)); /* Light Aluminum Metallic Gradient */
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-metallic-primary:hover {
+            background: linear-gradient(45deg,rgb(73, 77, 122),rgb(219, 179, 231)); /* Reversed Gradient for Hover */
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-metallic-danger {
+            background: linear-gradient(45deg, #e74c3c, #c0392b); /* Metallic Red to Dark Red */
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-metallic-danger:hover {
+            background: linear-gradient(45deg, #c0392b, #e74c3c); /* Reversed Gradient for Hover */
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Ensure footer stays at the bottom of the page */
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            min-height: 80vh; /* Ensure the content fills most of the page */
+        }
+
+        main {
+            padding-bottom: 60px; /* Avoid content being hidden behind footer */
+        }
+
+        /* Custom Scrollbar for the Table */
+        .table-scrollable {
+            max-height: 60vh; /* Adjust height as needed */
+            overflow-y: auto;
+        }
+
+        /* Custom Scrollbar Styling */
+        .table-scrollable::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .table-scrollable::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .table-scrollable::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .table-scrollable::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+{% endblock %}

@@ -1,0 +1,33 @@
+<body style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 0;">
+    <div style="max-width: 650px; margin: 0 auto; background-color: #ffffff; padding: 40px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); overflow: hidden; background: linear-gradient(135deg, #f8cdda, #1e3c72);">
+        
+        <!-- Header Section -->
+        <header style="text-align: center; margin-bottom: 30px;">
+            <h2 style="font-size: 28px; font-weight: 700; color: #8e44ad; margin-bottom: 10px; letter-spacing: 2px;">EpicPlay Gear</h2>
+            <!-- Gaming Controller Emoji Logo -->
+            <h1 style="font-size: 50px; color: #8e44ad; margin-bottom: 20px;">🎮</h1>
+        </header>
+
+        <!-- Body Section -->
+        <section style="text-align: left;">
+            <p style="font-size: 18px; color: #34495e; line-height: 1.6; margin-bottom: 20px;">Welcome <span style="color: #5b5b5b;">{{ user.firstname }}</span>!</p>
+            <p style="font-size: 16px; color: #34495e; line-height: 1.6; margin-bottom: 20px;">Thank you for registering with our platform. To activate your account and get started, please click the button below:</p>
+
+            <!-- Call-to-Action Button -->
+            <p style="text-align: center;">
+                <a href="{{ url('verify_user', {'token': token}) }}" style="background: linear-gradient(45deg, #2c3e50, #8e44ad); color: white; padding: 14px 30px; text-decoration: none; border-radius: 50px; font-size: 18px; font-weight: 600; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: all 0.3s ease;">
+                    Activate your account
+                </a>
+            </p>
+
+            <p style="font-size: 16px; color: #34495e; line-height: 1.6; margin-top: 20px;">If you didn't register, please ignore this email. Thank you for choosing EpicPlay Gear.</p>
+        </section>
+
+        <!-- Footer Section -->
+        <footer style="text-align: center; font-size: 14px; color: #bdc3c7; margin-top: 40px; border-top: 1px solid #ecf0f1; padding-top: 20px;">
+            <p style="margin-bottom: 5px;">Best regards,</p>
+            <p style="font-weight: 600; color: #2c3e50;">EpicPlay Gear Team</p>
+            <p style="margin-top: 10px;">If you need assistance, feel free to <a href="mailto:support@example.com" style="color: #8e44ad; text-decoration: none; font-weight: 600;">contact our support team</a>.</p>
+        </footer>
+    </div>
+</body>

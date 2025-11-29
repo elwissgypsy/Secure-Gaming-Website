@@ -1,0 +1,176 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand epicplay-gear" href="{{ path('main') }}">EpicPlay Gear 🎮</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ path('profile_index') }}">Profile</a>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Categories
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Gaming</a></li>
+                        <li><a class="dropdown-item" href="#">Accessories</a></li>
+                        <li><a class="dropdown-item" href="#">Consoles</a></li>
+                        <li><a class="dropdown-item" href="#">Merchandise</a></li>
+                        <li><a class="dropdown-item" href="#">PC Hardware</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Offers</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Search Bar -->
+            <form class="d-flex ms-3" role="search" action="{{ path('products_search') }}" method="get">
+                <input class="form-control me-2" type="search" placeholder="Search..." aria-label="Search" name="search">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                {% if app.user %}
+                    {% if is_granted('ROLE_PRODUCT_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('admin_index') }}">Administration</a>
+                        </li>
+                    {% endif %}
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_logout') }}">Logout</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_register') }}">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_login') }}">Login</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Updated Styles -->
+<style>
+    .navbar {
+        background: linear-gradient(to right, rgb(6, 6, 39), rgb(104, 97, 109));
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #ffffff !important;
+        text-decoration: none;
+    }
+
+    .epicplay-gear {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+    }
+
+    .epicplay-gear::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgb(255, 255, 255) 50%, rgba(255, 255, 255, 0) 100%);
+        transition: transform 0.4s ease;
+        transform: skewX(-20deg);
+        z-index: 1;
+    }
+
+    .epicplay-gear:hover::before {
+        transform: translateX(200%);
+    }
+
+    .epicplay-gear span {
+        position: relative;
+        z-index: 2;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    .nav-link {
+        color:rgb(255, 254, 254) !important;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        padding: 8px 15px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+    }
+
+    .nav-link:hover {
+        background: rgba(155, 154, 154, 0.75);
+        text-decoration: none;
+    }
+
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-menu {
+        background-color: rgba(49, 49, 106, 0.95);
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        transition: all 0.3s ease;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+    }
+
+    .dropdown-item {
+        color: #ffffff;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+        background-color: rgba(172, 171, 171, 0.82);
+        color: #ffffff;
+    }
+
+    /* Search Bar Styles */
+    .form-control {
+        background-color: rgb(255, 255, 255);
+        border: none;
+        color: #ffffff;
+        padding: 8px 15px;
+        transition: background-color 0.3s ease;
+    }
+
+    .form-control:focus {
+        background-color: rgba(255, 255, 255, 0.3);
+        outline: none;
+    }
+
+    .btn-outline-light {
+        border-color: #ffffff;
+        color: #ffffff;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-light:hover {
+        background-color:rgb(111, 111, 111);
+        color: #000;
+    }
+
+    /* Navbar responsive improvements */
+    @media (max-width: 991px) {
+        .navbar-nav.ms-auto {
+            margin-top: 1rem;
+        }
+    }
+</style>
